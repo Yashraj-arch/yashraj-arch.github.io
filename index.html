@@ -1548,20 +1548,84 @@
             max-width: 820px;
         }
 
-        .hobby-card {
+        .hobby-card,
+        .beyond-hobby-card {
             background: var(--card-bg);
             padding: 2rem 2.5rem;
             border-radius: 16px;
             border: 1px solid var(--border-color);
-            max-width: 680px;
+            max-width: 720px;
             color: var(--text-muted);
             font-size: 1.05rem;
             line-height: 1.8;
         }
 
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+            max-width: 900px;
+        }
+
+        .poem-card {
+            background: var(--card-bg);
+            padding: 1.75rem 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1rem;
+            transition: all 0.3s var(--transition);
+        }
+
+        .poem-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+
+        .poem-card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.45rem;
+        }
+
+        .poem-card-excerpt {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.65;
+        }
+
+        .poem-card-cta {
+            color: var(--accent);
+            font-size: 0.86rem;
+            font-weight: 600;
+        }
+
+        .poem-body {
+            white-space: pre-line;
+            color: var(--text-main);
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        .poem-sign {
+            margin-top: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            font-style: italic;
+            text-align: right;
+        }
+
         @media (max-width: 768px) {
             #beyondView {
                 padding: 7rem 2rem 4rem;
+            }
+            .poems-grid {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -2293,11 +2357,69 @@
             </div>
         </div>
 
+        <h3 class="beyond-sub-title reveal">poems</h3>
+        <div class="poems-grid">
+            <div class="poem-card reveal antigravity spotlight" data-poem="identity-crisis" role="button" tabindex="0">
+                <div>
+                    <div class="poem-card-title">Identity Crisis</div>
+                    <p class="poem-card-excerpt">The sky is still fighting, / If you hear closely, you'll hear it...</p>
+                </div>
+                <span class="poem-card-cta">Read poem →</span>
+            </div>
+
+            <div class="poem-card reveal antigravity spotlight" data-poem="sovereignty" role="button" tabindex="0">
+                <div>
+                    <div class="poem-card-title">Sovereignty</div>
+                    <p class="poem-card-excerpt">When you choose to walk away from the expectations handed at birth...</p>
+                </div>
+                <span class="poem-card-cta">Read poem →</span>
+            </div>
+
+            <div class="poem-card reveal antigravity spotlight" data-poem="on-love" role="button" tabindex="0">
+                <div>
+                    <div class="poem-card-title">On Love</div>
+                    <p class="poem-card-excerpt">They say anyone can love a rose, but it takes someone special to love a leaf...</p>
+                </div>
+                <span class="poem-card-cta">Read poem →</span>
+            </div>
+
+            <div class="poem-card reveal antigravity spotlight" data-poem="we-got-a-story" role="button" tabindex="0">
+                <div>
+                    <div class="poem-card-title">We got a Story</div>
+                    <p class="poem-card-excerpt">When the curtains closed, we were standing tall / We fell a lot but we gave it all...</p>
+                </div>
+                <span class="poem-card-cta">Read poem →</span>
+            </div>
+        </div>
+
         <h3 class="beyond-sub-title reveal">off the clock</h3>
-        <div class="hobby-card reveal antigravity spotlight">
-            Poetry, playing piano, reading autobiographies.
+        <div class="beyond-hobby-card reveal antigravity spotlight">
+            Poetry, playing piano, reading autobiographies. Big Marvel fan since Iron Man 2,
+            still following the MCU closely. Also a lifelong football fan and a huge admirer
+            of Cristiano Ronaldo, his discipline and longevity are part of what shaped my
+            own drive.
         </div>
     </section>
+
+    <div class="skill-overlay" id="poemOverlay"></div>
+    <div class="skill-modal" id="poemModal">
+        <div class="skill-modal-header">
+            <div>
+                <span class="skill-modal-eyebrow">Poem</span>
+                <h3 id="poemModalTitle">Poem Title</h3>
+            </div>
+            <button class="skill-modal-close" id="poemModalClose" aria-label="Close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="skill-modal-body">
+            <div class="poem-body" id="poemModalBody"></div>
+            <div class="poem-sign">— Yashraj</div>
+        </div>
+    </div>
 
     <footer>
         <p>Built with HTML, CSS &amp; JavaScript • Designed &amp; Developed by Yashraj Nimbalkar</p>
@@ -2936,6 +3058,126 @@
 
         window.addEventListener('scroll', reveal);
         reveal();
+
+        // Poems Modal
+        (function() {
+            const POEMS = {
+                'identity-crisis': {
+                    title: 'Identity Crisis',
+                    body: `The sky is still fighting,
+If you hear closely, you'll hear it.
+The sky is still blue but not the same,
+It just yearns for the flying colors.
+
+It might never be the same,
+It all may become dark and absolute,
+This won't be a mystery, but
+A matter of scary subconscious.
+
+Trying to fill up a space when....
+You know you can't help yourself.
+And you are trying to fight....
+An empty fight.
+
+Soon,
+The accused turns himself,
+Prison breaks.... and later
+You realize one thing like you always did,
+The masks were always within you.`
+                },
+                'sovereignty': {
+                    title: 'Sovereignty',
+                    body: `When you choose to walk away from the expectations handed at birth, or simply if you reject the sunk cost fallacy, does this mean you never cared about anything or do you truly call yourself a free-spirit? Is the ultimate power found in the things we accumulate, or in the sovereignty of being able to leave them behind without a second glance?
+
+Perhaps, I think the answer is that you cared enough to experience it, but you are strong enough to know when it no longer serves your peace, it doesn't need to be with you or within you.
+
+If we are not bound to our past, we are free to redefine ourselves as many times as we need, guided by our sovereign inner light that has no business or feeling to be felt.`
+                },
+                'on-love': {
+                    title: 'On Love',
+                    body: `They say anyone can love a rose, but it takes
+someone special to love a leaf
+as if love could be measured by the external
+reflection of its object.
+I think they miss the point entirely. Whether
+you hold a rose or a leaf, whether you love the
+extraordinary or the ordinary, the truth is
+You love something.
+You love, you open your heart to accept
+something.
+You choose something and you care about it.
+The rose doesn't make love beautiful, and the
+leaf doesn't make love profound.
+It's love that makes everything beautiful and
+profound.`
+                },
+                'we-got-a-story': {
+                    title: 'We got a Story',
+                    body: `When the curtains closed, we were standing tall
+We fell a lot but we gave it all
+Through the noise and through the doubt
+We found the strength we talked about
+
+Every smile, every sleepless night
+Every dream went under the light
+We never walked this path alone
+This stage became our second home
+
+Every practice, every fall and rise
+Tears and laughter in our eyes
+Every day we strived for more
+Those were the days we've been waiting for
+
+We got a story that we made
+Good old moments will never fade
+From the spotlight through the backstage
+With the stars guiding us all the way
+This bond will never drift away
+We got a story... yeah, we got a story
+
+And maybe from now we'll go our way
+But these golden days are here to stay
+Every face, every single name
+Thank you all, it won't be the same`
+                }
+            };
+
+            const overlay = document.getElementById('poemOverlay');
+            const modal = document.getElementById('poemModal');
+            const closeBtn = document.getElementById('poemModalClose');
+            const titleEl = document.getElementById('poemModalTitle');
+            const bodyEl = document.getElementById('poemModalBody');
+
+            function openPoem(id) {
+                const poem = POEMS[id];
+                if (!poem) return;
+                titleEl.textContent = poem.title;
+                bodyEl.textContent = poem.body;
+                overlay.classList.add('visible');
+                modal.classList.add('visible');
+            }
+
+            function closePoem() {
+                overlay.classList.remove('visible');
+                modal.classList.remove('visible');
+            }
+
+            document.querySelectorAll('.poem-card').forEach(card => {
+                card.addEventListener('click', () => openPoem(card.getAttribute('data-poem')));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openPoem(card.getAttribute('data-poem'));
+                    }
+                });
+            });
+
+            closeBtn.addEventListener('click', closePoem);
+            overlay.addEventListener('click', closePoem);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('visible')) closePoem();
+            });
+        })();
 
         function openBeyondView(event, updateHash = true) {
             if (event) event.preventDefault();
