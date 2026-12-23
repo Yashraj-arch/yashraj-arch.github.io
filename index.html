@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yashraj Nimbalkar - Backend Enginner</title>
+    <title>Yashraj Nimbalkar - Backend Engineer</title>
     <meta name="description" content="B.Com graduate turned backend software engineer, building with FastAPI, JWT, and OAuth 2.0, with a growing focus on AI/ML.">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230044ff'/%3E%3Ctext x='50' y='68' font-family='Arial, sans-serif' font-size='52' font-weight='700' fill='white' text-anchor='middle'%3EYN%3C/text%3E%3C/svg%3E">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -720,7 +720,6 @@
             bottom: -8px;
             left: 50%;
             transform: translateX(-50%);
-            animation: pulse-dot 2s ease-in-out infinite;
         }
 
         @keyframes pulse-dot {
@@ -757,8 +756,6 @@
             height: 8px;
             border-radius: 50%;
             background: #16c95d;
-            box-shadow: 0 0 8px rgba(22, 201, 93, 0.6);
-            animation: status-pulse 2s ease-in-out infinite;
             flex-shrink: 0;
         }
 
@@ -1536,10 +1533,6 @@
     <nav id="navbar">
         <div class="nav-left">
             <div class="logo" onclick="scrollToSection('home')">YN</div>
-            <div class="status-badge" id="statusBadge">
-                <span class="status-dot"></span>
-                <span>Backend Dev @ Shekru Labs</span>
-            </div>
         </div>
         <div style="display:flex; align-items:center; gap:1rem;">
             <button class="cmdk-trigger" id="cmdkTrigger" title="Quick navigate">
@@ -1578,6 +1571,7 @@
             <li><a href="#experience" onclick="scrollToSection('experience')">Experience</a></li>
             <li><a href="#achievements" onclick="scrollToSection('achievements')">Achievements</a></li>
             <li><a href="#projects" onclick="scrollToSection('projects')">Projects</a></li>
+            <li><a href="#research" onclick="scrollToSection('research')">Research</a></li>
             <li><a href="#contact" onclick="scrollToSection('contact')">Contact</a></li>
         </ul>
     </nav>
@@ -1622,7 +1616,7 @@
                     <span class="animated-word" id="yashrajText">yashraj</span> here.
                 </h1>
                 <p>
-                    B.Com graduate turned backend software engineer, building with FastAPI, JWT, and OAuth 2.0 — and growing into AI/ML along the way.
+                    Backend Software Engineer building production APIs with FastAPI, SQLAlchemy, and Redis, while shipping agentic AI systems with LangGraph, RAG, and tool calling pipelines.
                 </p>
                 <a href="#projects" class="cta-button">
                     <span>View my work.</span>
@@ -1665,14 +1659,14 @@
 
     <script id="code-data" type="application/json">
     {
-        "main": "@app.get(\"/developer\")\nasync def get_profile():\n    return {\n        \"name\": \"Yashraj Nimbalkar\",\n        \"specialty\": \"High-performance backend systems\",\n        \"stack\": [\"FastAPI\", \"JWT\", \"SQLAlchemy\", \"PyTorch\"],\n    }",
+        "main": "@app.get(\"/developer\")\nasync def get_profile():\n    return {\n        \"name\": \"Yashraj Nimbalkar\",\n        \"specialty\": \"High-performance backend systems\",\n        \"stack\": [\"FastAPI\", \"LangGraph\", \"SQLAlchemy\", \"JWT\", \"SQLite\"],\n    }",
         "auth": "@app.post(\"/auth/token\")\nasync def login(form: OAuth2PasswordRequestForm = Depends()):\n    user = authenticate_user(form.username, form.password)\n    if not user:\n        raise HTTPException(status_code=401, detail=\"Invalid credentials\")\n    token = create_jwt_token(data={\"sub\": user.username})\n    return {\"access_token\": token, \"token_type\": \"bearer\"}",
         "model": "class Property(Base):\n    __tablename__ = \"properties\"\n\n    id = Column(Integer, primary_key=True, index=True)\n    address = Column(String, nullable=False)\n    valuation = Column(Float, nullable=False)\n    owner_id = Column(Integer, ForeignKey(\"users.id\"))\n\n    owner = relationship(\"User\", back_populates=\"properties\")"
     }
     </script>
 
     <section id="about">
-        <h2 class="section-title reveal">about me</h2>
+        <h2 class="section-title reveal">/about me</h2>
         <div class="about-content">
             <div class="about-text reveal">
                 <p>
@@ -1702,16 +1696,17 @@
                 </p>
                 <p>
                     That instinct for taking a system apart and rebuilding it properly is what pulled me into backend
-                    engineering. Today I build APIs with <strong>FastAPI</strong>, handle authentication with
-                    <strong>JWT and OAuth 2.0</strong>, and work with <strong>SQL/SQLAlchemy</strong> to
-                    design the systems underneath a product rather than the storefront on top of it.
+                    engineering. Today I build production APIs with <strong>FastAPI</strong>, manage
+                    <strong>MySQL and SQLite</strong> schemas using <strong>SQLAlchemy and Alembic</strong>, enforce
+                    <strong>JWT, OAuth 2.0, and RBAC</strong>, and debug real-time
+                    <strong>Socket.IO, WebSocket, and Redis</strong> systems that have to hold up under real users.
                 </p>
                 <p>
-                    I finished my <strong>BCom In Banking and Finance with an 8.83 CGPA from SPPU university.</strong>
-                    Now I'm pursuing an <strong>MCA in AI & Machine Learning</strong> at Amity University with ongoing 8.32 CGPA.
-                    On the AI side, I'm going beyond just using models - I'm learning the fundamentals of
-                    <strong>PyTorch, NLP, and LLMs</strong>, and training small models from scratch to actually understand
-                    what's happening under the hood: embeddings, attention, gradients, the whole training loop.
+                    I completed my <strong>B.Com in Banking and Finance with an 8.83 CGPA from SPPU</strong>, and I'm
+                    currently pursuing an <strong>MCA in AI &amp; Machine Learning</strong> at Amity University (8.32 CGPA).
+                    On the AI side, I build agentic systems using <strong>LangGraph, ChromaDB RAG, tool calling, MCP,
+                    and speech pipelines</strong>, while studying <strong>PyTorch, NLP, and LLM internals</strong> to
+                    understand what happens under the hood.
                 </p>
             </div>
             <div class="skills-grid reveal">
@@ -1723,6 +1718,13 @@
                         <span class="skill-tag">JWT Authentication</span>
                         <span class="skill-tag">OAuth 2.0</span>
                         <span class="skill-tag">SQL / SQLAlchemy</span>
+                        <span class="skill-tag">Alembic</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Redis / Celery</span>
+                        <span class="skill-tag">Socket.IO / WebSockets</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Node.js / MCP</span>
+                        <span class="skill-tag">React / TypeScript</span>
                         <span class="skill-tag">Git / GitHub</span>
                     </div>
                 </div>
@@ -1730,8 +1732,11 @@
                     <h3>AI / Machine Learning</h3>
                     <div class="skill-tags">
                         <span class="skill-tag">Python</span>
-                        <span class="skill-tag">PyTorch</span>
+                        <span class="skill-tag">LangGraph</span>
+                        <span class="skill-tag">ChromaDB / RAG</span>
                         <span class="skill-tag">NLP / LLMs</span>
+                        <span class="skill-tag">Speech Recognition</span>
+                        <span class="skill-tag">PyTorch</span>
                         <span class="skill-tag">Training Small Models</span>
                     </div>
                 </div>
@@ -1743,6 +1748,7 @@
                         <span class="skill-tag">Statistical Analysis</span>
                         <span class="skill-tag">Product Analysis</span>
                         <span class="skill-tag">Case Study Research</span>
+                        <span class="skill-tag">Unit Economics</span>
                     </div>
                 </div>
             </div>
@@ -1751,18 +1757,19 @@
     </section>
 
     <section id="experience">
-        <h2 class="section-title reveal">experience</h2>
+        <h2 class="section-title reveal">/experience</h2>
         <div class="experience-list">
             <div class="experience-card reveal antigravity spotlight">
                 <div class="experience-header">
                     <div class="experience-role">Software Engineer</div>
                     <div class="experience-company">Shekru Labs Pvt Ltd</div>
-                    <div class="experience-meta">04/07/2026 – Present | Pune, Maharashtra</div>
+                    <div class="experience-meta">07/2026 – Present | Pune, Maharashtra</div>
                 </div>
                 <ul class="experience-highlights">
-                    <li>Building backend features using FastAPI and with advanced AI tools.</li>
-                    <li>Implementing authentication and authorization with JWT and OAuth 2.0</li>
-                    <li>Designing and managing database models and queries using SQLAlchemy</li>
+                    <li>Building and hardening production REST APIs with FastAPI and Pydantic, enforcing strict schema validation, IST timezone handling, and edge-case error prevention.</li>
+                    <li>Designing relational MySQL schemas and queries with SQLAlchemy 2.0 while managing Alembic migrations, multi-head schema merges, and foreign-key integrity.</li>
+                    <li>Implementing JWT authentication, multi-tenant branch/company scoping, and strict role-based access control (RBAC) across protected endpoints.</li>
+                    <li>Engineering and debugging real-time Socket.IO / WebSocket lifecycles (CORS headers, heartbeat timeouts, state recovery) backed by Redis.</li>
                 </ul>
             </div>
 
@@ -1810,7 +1817,7 @@
     </section>
 
     <section id="achievements">
-        <h2 class="section-title reveal">achievements</h2>
+        <h2 class="section-title reveal">/achievements</h2>
         
         <h3 class="section-title reveal" style="margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem;">academic</h3>
         <div class="achievements-grid">
@@ -1855,7 +1862,7 @@
             <div class="achievement-card reveal antigravity spotlight">
                 <div class="achievement-icon">🎵</div>
                 <div class="achievement-title">Music Director</div>
-                <div class="achievement-subtitle">5th Place at Puroshattam</div>
+                <div class="achievement-subtitle">5th Place at Purushottam</div>
                 <div class="achievement-meta">Oct 2024</div>
             </div>
 
@@ -1876,92 +1883,161 @@
     </section>
 
     <section id="projects">
-        <h2 class="section-title reveal">projects</h2>
+        <h2 class="section-title reveal">/projects</h2>
         <div class="projects-grid">
-            <div class="project-card reveal antigravity spotlight" data-tags="python,fastapi,sql / sqlalchemy,jwt authentication,oauth 2.0,nlp / llms">
+            <div class="project-card reveal antigravity spotlight" data-tags="python,fastapi,sql / sqlalchemy,nlp / llms,langgraph,chromadb / rag,redis / celery,docker,react / typescript">
                 <div class="project-header">
-                    <h3 class="project-title">Meridian — HR Assistant Platform</h3>
-                    <div class="project-subtitle">A Role-Aware HR Backend with a Grounded LLM Agent</div>
+                    <h3 class="project-title">SQL Translator — AI SQL Workbench</h3>
+                    <div class="project-subtitle">4-Layer LangGraph SQL Mentor, EXPLAIN Analyzer & Optimizer</div>
                 </div>
                 <p class="project-description">
-                    A full employee-portal backend built with FastAPI and MySQL — JWT auth with role-based access
-                    control across six roles, leave and salary management, and an LLM-powered HR assistant that
-                    answers employee questions by calling real tools against the database instead of guessing.
+                    A vertical SQL-focused AI mentor, live EXPLAIN analyzer, query optimizer, and cross-dialect translator
+                    designed to work alongside MySQL Workbench — pairing a 4-layer LangGraph workflow with sqlglot AST
+                    inspection, live SQLAlchemy schema introspection, and a split-pane React workbench UI.
                 </p>
                 <div class="project-insights">
                     <h4>Key Details:</h4>
                     <ul>
-                        <li>Agent is hard-constrained to never state a salary, leave count, or date unless it came from a tool call in that conversation — rejects and retries its own output if it detects a fabricated figure</li>
-                        <li>RAG pipeline over company policy documents using sentence-transformers embeddings and a FAISS index, so policy questions are grounded in real documents, not the model's general knowledge</li>
-                        <li>Six-role access control (super admin, HR admin, payroll manager, department manager, HOD, employee) enforced at the route level, with employees scoped to only their own records</li>
-                        <li>JWT access + refresh token flow with bcrypt password hashing and full login history tracking</li>
-                        <li>Department-level expense & budget tracking module — monthly, quarterly, and yearly budget limits by category, with a full reimbursement workflow</li>
+                        <li>4-layer LangGraph StateGraph pipeline (/explain, /diagnose, /optimize, /levelup) computing a 0–10 complexity score, flagging anti-patterns, and rewriting queries into senior-level SQL (CTEs, window functions, SARGable predicates)</li>
+                        <li>Connects to target databases via SQLAlchemy & PyMySQL to inspect real tables and indexes, run live EXPLAIN plans, and verify rewrites via AST checks and bounded result-set equivalence (verify_equivalence)</li>
+                        <li>Cross-dialect translation across MySQL, PostgreSQL, SQLite, T-SQL, Snowflake, and BigQuery powered by sqlglot + Groq (ChatGroq) behind an abstract LLMProvider</li>
+                        <li>Backed by ChromaDB, Redis + Celery async workers, HTTPBearer auth, React + Vite split-pane UI, and Docker Compose orchestration</li>
                     </ul>
                 </div>
                 <div class="project-tech">
                     <span class="tech-tag">Python</span>
                     <span class="tech-tag">FastAPI</span>
-                    <span class="tech-tag">MySQL / SQLAlchemy</span>
+                    <span class="tech-tag">LangGraph</span>
+                    <span class="tech-tag">sqlglot</span>
+                    <span class="tech-tag">SQLAlchemy / MySQL</span>
+                    <span class="tech-tag">ChromaDB</span>
+                    <span class="tech-tag">Redis / Celery</span>
+                    <span class="tech-tag">React / Vite</span>
+                    <span class="tech-tag">Docker</span>
+                </div>
+                <a href="https://github.com/Yashraj-arch/SQL-Translator"
+                    target="_blank" rel="noopener noreferrer" class="project-link">
+                    View on GitHub
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card reveal antigravity spotlight" data-tags="python,fastapi,sqlite">
+                <div class="project-header">
+                    <h3 class="project-title">AI Agent Observatory Dashboard</h3>
+                    <div class="project-subtitle">Passive Fire-and-Forget Telemetry Backend & Python SDK</div>
+                </div>
+                <p class="project-description">
+                    A lightweight, passive observability backend and drop-in stdlib-only Python SDK built to monitor what
+                    AI agents (such as a WhatsApp bot) are doing in production — tracking latency, error rates, token
+                    usage, estimated cost, and conversation traces without blocking agent execution.
+                </p>
+                <div class="project-insights">
+                    <h4>Key Details:</h4>
+                    <ul>
+                        <li>Passive mirror architecture: agents fire-and-forget structured events via a non-blocking background helper (sdk/logger.py) to POST /logs without slowing down agent loops</li>
+                        <li>FastAPI + SQLite (WAL mode) storage layer with explicit indexed schemas and Pydantic validation across ingestion and query boundaries</li>
+                        <li>Filterable GET /logs endpoint (by agent, relative 'since' window like 'today' or '24h', event type, and status) plus GET /stats/summary for error rates, latency, and cost</li>
+                        <li>Verified with automated pytest & httpx test suites covering both API endpoints and non-blocking SDK delivery</li>
+                    </ul>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">SQLite (WAL)</span>
+                    <span class="tech-tag">Pydantic</span>
+                    <span class="tech-tag">Pytest / httpx</span>
+                    <span class="tech-tag">Python SDK</span>
+                </div>
+                <a href="https://github.com/Yashraj-arch/AI-Agent-observatory-dashboard"
+                    target="_blank" rel="noopener noreferrer" class="project-link">
+                    View on GitHub
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="project-card reveal antigravity spotlight" data-tags="python,nlp / llms,speech recognition,oauth 2.0,node.js / mcp,docker">
+                <div class="project-header">
+                    <h3 class="project-title">Personal WhatsApp AI Agent</h3>
+                    <div class="project-subtitle">Multilingual Voice-First Assistant with Memory, MCP & Google Workspace</div>
+                </div>
+                <p class="project-description">
+                    An always-on personal WhatsApp AI assistant built with Node.js (Baileys WebSockets) and Python —
+                    supporting adaptive Marathi, Hindi, English, and Hinglish conversations, Whisper voice-note
+                    transcription, neural TTS voice replies, persistent memory, and multi-tool automations.
+                </p>
+                <div class="project-insights">
+                    <h4>Key Details:</h4>
+                    <ul>
+                        <li>Processes inbound WhatsApp voice notes via Groq Whisper (whisper-large-v3-turbo) and replies with OGG/Opus neural voice notes via msedge-tts alongside Groq LLM reasoning (openai/gpt-oss-120b)</li>
+                        <li>Long-term memory (agent_memory.json), scheduled briefings, urgent alert escalation, and an MCP server/bridge for structured tool execution</li>
+                        <li>Integrates with Google Calendar & Gmail via OAuth 2.0 for real-time event booking and email drafting, plus live market rates, news RSS, and weather tools</li>
+                        <li>Packaged with Docker for Railway deployment with a live web log dashboard, QR pairing view, and Baileys WebSocket event-buffer watchdog resilience</li>
+                    </ul>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Node.js / Baileys</span>
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Groq / Whisper</span>
+                    <span class="tech-tag">msedge-tts</span>
+                    <span class="tech-tag">MCP SDK</span>
+                    <span class="tech-tag">Google OAuth 2.0</span>
+                    <span class="tech-tag">Docker</span>
+                </div>
+            </div>
+
+            <div class="project-card reveal antigravity spotlight" data-tags="python,fastapi,jwt authentication,sql / sqlalchemy,alembic,react / typescript">
+                <div class="project-header">
+                    <h3 class="project-title">Lux (LuxeSalon) — Multi-Tenant Salon CRM SaaS</h3>
+                    <div class="project-subtitle">Multi-Tenant B2B Salon CRM, POS & Revenue Analytics Platform</div>
+                </div>
+                <p class="project-description">
+                    A multi-tenant B2B Salon CRM and Point of Sale (POS) SaaS platform featuring a dark glassmorphic
+                    Bento Grid UI, strict tenant and role privacy isolation across three operational personas, real-time
+                    revenue analytics, and an interactive 1921–2099 calendar engine.
+                </p>
+                <div class="project-insights">
+                    <h4>Key Details:</h4>
+                    <ul>
+                        <li>Strict three-persona isolation: Super Admin (tenant provisioning & subscriptions with zero access to salon revenue or client records), Salon Owner (daily/weekly/monthly/yearly revenue, 1921–2099 calendar drilldown, commissions, and deleted-client audit vault), and Staff (POS checkout with tiered service modifiers)</li>
+                        <li>Async Python backend powered by FastAPI, Async SQLAlchemy 2.0 (aiomysql / PyMySQL), Alembic migrations, MySQL 8.0, and JWT + Bcrypt authentication</li>
+                        <li>Frontend built with React 19, TypeScript, Vite, Tailwind CSS v4, Recharts, jsPDF, and QRCode generation</li>
+                        <li>Configured for Vercel serverless deployment with path-restoring middleware and SSL-secured cloud MySQL connections</li>
+                    </ul>
+                </div>
+                <div class="project-tech">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">FastAPI (Async)</span>
+                    <span class="tech-tag">SQLAlchemy 2.0</span>
+                    <span class="tech-tag">Alembic / MySQL 8.0</span>
                     <span class="tech-tag">JWT Auth</span>
-                    <span class="tech-tag">FAISS / RAG</span>
+                    <span class="tech-tag">React 19 / TS</span>
+                    <span class="tech-tag">Tailwind CSS v4</span>
                 </div>
+                <a href="https://github.com/Yashraj-arch/saloon"
+                    target="_blank" rel="noopener noreferrer" class="project-link">
+                    View on GitHub
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
             </div>
+        </div>
+    </section>
 
-            <div class="project-card reveal antigravity spotlight" data-tags="python,nlp / llms,speech recognition,voice assistant">
-                <div class="project-header">
-                    <h3 class="project-title">Jarvis — Voice Assistant</h3>
-                    <div class="project-subtitle">A Natural-Language Command Layer Over the Desktop</div>
-                </div>
-                <p class="project-description">
-                    A voice-controlled desktop assistant that listens for spoken commands, transcribes them with
-                    Google's speech recognition engine, and routes the interpreted intent to the right action —
-                    opening apps, launching AI tools, or replying out loud with text-to-speech.
-                </p>
-                <div class="project-insights">
-                    <h4>Key Details:</h4>
-                    <ul>
-                        <li>Continuous speech-to-text loop using SpeechRecognition + Google's API, feeding free-form voice input into an intent-matching layer</li>
-                        <li>Natural-language command parsing maps loosely-phrased requests ("open chat gpt", "open anti gravity") to the right handler, so phrasing doesn't have to be exact</li>
-                        <li>Text-to-speech responses via pyttsx3, so the assistant talks back instead of just acting silently</li>
-                        <li>Launches AI tools directly — ChatGPT, Claude, Gemini, DeepSeek, Hugging Face — alongside everyday apps like VS Code and Spotify</li>
-                    </ul>
-                </div>
-                <div class="project-tech">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">Speech Recognition</span>
-                    <span class="tech-tag">NLP / LLMs</span>
-                    <span class="tech-tag">Text-to-Speech</span>
-                </div>
-            </div>
-
-            <div class="project-card reveal antigravity spotlight" data-tags="python,pytorch,nlp / llms,transformers,training small models">
-                <div class="project-header">
-                    <h3 class="project-title">Live GPT — Transformer From Scratch</h3>
-                    <div class="project-subtitle">Watching a Language Model Learn, Token by Token</div>
-                </div>
-                <p class="project-description">
-                    Built a small GPT-style transformer in PyTorch from the ground up — embeddings, multi-head causal
-                    self-attention, feed-forward blocks, and a full training loop — with a live terminal dashboard that
-                    streams the model's internals (loss, gradient norm, attention weights, next-token probabilities)
-                    in real time as it trains.
-                </p>
-                <div class="project-insights">
-                    <h4>Key Details:</h4>
-                    <ul>
-                        <li>Implemented causal self-attention and multi-head attention manually, without high-level shortcuts</li>
-                        <li>Built a character-level tokenizer and training pipeline from scratch</li>
-                        <li>Instrumented every layer to print live attention weights, embeddings, and gradients during training</li>
-                        <li>Used the model to generate new text after training on a small custom corpus</li>
-                    </ul>
-                </div>
-                <div class="project-tech">
-                    <span class="tech-tag">Python</span>
-                    <span class="tech-tag">PyTorch</span>
-                    <span class="tech-tag">NLP / LLMs</span>
-                    <span class="tech-tag">Transformers</span>
-                </div>
-            </div>
-
+    <section id="research">
+        <h2 class="section-title reveal">/research papers &amp; case studies</h2>
+        <div class="projects-grid">
             <div class="project-card reveal antigravity spotlight" data-tags="philosophy,ai alignment,political philosophy">
                 <div class="project-header">
                     <h3 class="project-title">Aligned to Whom?</h3>
@@ -2069,18 +2145,18 @@
     </section>
 
     <section id="contact">
-        <h2 class="section-title reveal">get in touch</h2>
+        <h2 class="section-title reveal">/get in touch</h2>
         <div class="contact-content reveal">
             <p>
-                I'm looking for roles in Backend Engineering or Software Engineering where I can build reliable APIs
-                and systems with FastAPI, JWT, and OAuth 2.0 — and keep growing into AI/ML along the way.
+                I'm open to Backend Engineering and AI Systems roles where I can build production APIs with
+                FastAPI, SQLAlchemy, Alembic, and Redis, while shipping reliable agentic workflows with LangGraph and RAG.
             </p>
             <p>
-                Whether you want to discuss a project, explore collaboration opportunities, or just chat about
-                transformers and backend architecture, I'd love to hear from you.
+                Whether you want to discuss a backend architecture challenge, an AI agent build, or engineering
+                opportunities, I'd love to hear from you.
             </p>
             <div class="social-links">
-                <a href="mailto:yashraj241103@gmail.com" class="social-link antigravity" target="_blank" rel="noopener noreferrer">
+                <a href="mailto:yashraj241103@gmail.com" class="social-link antigravity" title="Email" aria-label="Email" target="_blank" rel="noopener noreferrer">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
@@ -2335,7 +2411,7 @@
                         wrap.innerHTML = `
                             <h4>${title}</h4>
                             <p>${desc}</p>
-                            ${link ? `<a href="${link.getAttribute('href')}" target="_blank" rel="noopener noreferrer">Read full analysis
+                            ${link ? `<a href="${link.getAttribute('href')}" target="_blank" rel="noopener noreferrer">${link.textContent.trim()}
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                                     <polyline points="15 3 21 3 21 9"></polyline>
@@ -2396,6 +2472,7 @@
                 { label: 'Experience', sub: 'Work history', type: 'section', target: 'experience' },
                 { label: 'Achievements', sub: 'Academic & cultural', type: 'section', target: 'achievements' },
                 { label: 'Projects', sub: 'Things I built', type: 'section', target: 'projects' },
+                { label: 'Research Papers & Case Studies', sub: 'Essays & analysis', type: 'section', target: 'research' },
                 { label: 'Contact', sub: 'Get in touch', type: 'section', target: 'contact' },
                 { label: 'Email me', sub: 'yashraj241103@gmail.com', type: 'link', target: 'mailto:yashraj241103@gmail.com' },
                 { label: 'GitHub', sub: 'github.com/Yashraj-Arch', type: 'link', target: 'https://github.com/Yashraj-Arch' },
@@ -2411,6 +2488,17 @@
 
             let activeIndex = 0;
             let filtered = commands;
+
+            function updateActiveItem(scrollIntoView = false) {
+                const items = list.querySelectorAll('.cmdk-item');
+                items.forEach((el, idx) => {
+                    const isActive = idx === activeIndex;
+                    el.classList.toggle('active', isActive);
+                    if (isActive && scrollIntoView) {
+                        el.scrollIntoView({ block: 'nearest' });
+                    }
+                });
+            }
 
             function renderList() {
                 list.innerHTML = '';
@@ -2429,7 +2517,7 @@
                     item.addEventListener('click', () => runCommand(cmd));
                     item.addEventListener('mouseenter', () => {
                         activeIndex = idx;
-                        renderList();
+                        updateActiveItem();
                     });
                     list.appendChild(item);
                 });
@@ -2472,11 +2560,11 @@
                 if (e.key === 'ArrowDown') {
                     e.preventDefault();
                     activeIndex = Math.min(activeIndex + 1, filtered.length - 1);
-                    renderList();
+                    updateActiveItem(true);
                 } else if (e.key === 'ArrowUp') {
                     e.preventDefault();
                     activeIndex = Math.max(activeIndex - 1, 0);
-                    renderList();
+                    updateActiveItem(true);
                 } else if (e.key === 'Enter') {
                     e.preventDefault();
                     if (filtered[activeIndex]) runCommand(filtered[activeIndex]);
@@ -2684,7 +2772,7 @@
                 navbar.classList.remove('scrolled');
             }
 
-            const sections = ['home', 'about', 'experience', 'achievements', 'projects', 'contact'];
+            const sections = ['home', 'about', 'experience', 'achievements', 'projects', 'research', 'contact'];
             sections.forEach(sectionId => {
                 const section = document.getElementById(sectionId);
                 const navLinks = document.querySelectorAll('.nav-links a');
