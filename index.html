@@ -1472,6 +1472,99 @@
             background: var(--bg-color);
         }
 
+        .inline-beyond-link {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .inline-beyond-link:hover {
+            text-decoration: underline;
+        }
+
+        .footer-beyond-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 1px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .footer-beyond-link:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #beyondView {
+            padding: 8.5rem 4rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .beyond-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: gap 0.25s ease;
+        }
+
+        .beyond-back-btn:hover {
+            gap: 0.85rem;
+        }
+
+        .beyond-intro {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            max-width: 680px;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .beyond-sub-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-top: 4.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .beyond-text {
+            max-width: 820px;
+        }
+
+        .hobby-card {
+            background: var(--card-bg);
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            max-width: 680px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 768px) {
+            #beyondView {
+                padding: 7rem 2rem 4rem;
+            }
+        }
+
         /* Responsive Design */
         @media (max-width: 1024px) {
             .projects-grid { grid-template-columns: 1fr; }
@@ -1606,6 +1699,7 @@
         <div class="skill-modal-body" id="skillModalBody"></div>
     </div>
 
+    <div id="mainView">
     <section id="home" class="hero">
         <div class="hero-content">
             <div class="hero-text reveal">
@@ -1660,8 +1754,8 @@
     <script id="code-data" type="application/json">
     {
         "main": "@app.get(\"/developer\")\nasync def get_profile():\n    return {\n        \"name\": \"Yashraj Nimbalkar\",\n        \"specialty\": \"High-performance backend systems\",\n        \"stack\": [\"FastAPI\", \"LangGraph\", \"SQLAlchemy\", \"JWT\", \"SQLite\"],\n    }",
-        "auth": "@app.post(\"/auth/token\")\nasync def login(form: OAuth2PasswordRequestForm = Depends()):\n    user = authenticate_user(form.username, form.password)\n    if not user:\n        raise HTTPException(status_code=401, detail=\"Invalid credentials\")\n    token = create_jwt_token(data={\"sub\": user.username})\n    return {\"access_token\": token, \"token_type\": \"bearer\"}",
-        "model": "class Property(Base):\n    __tablename__ = \"properties\"\n\n    id = Column(Integer, primary_key=True, index=True)\n    address = Column(String, nullable=False)\n    valuation = Column(Float, nullable=False)\n    owner_id = Column(Integer, ForeignKey(\"users.id\"))\n\n    owner = relationship(\"User\", back_populates=\"properties\")"
+        "auth": "@router.post(\"/auth/login\")\nasync def login(data: LoginRequest, db: AsyncSession = Depends(get_db)):\n    user = await authenticate_user(db, data.email, data.password)\n    if not user:\n        raise HTTPException(\n            status_code=401,\n            detail=\"Invalid authentication credentials\",\n        )\n    token = create_access_token(\n        subject=user.id, role=user.role, tenant_id=user.tenant_id\n    )\n    return {\"access_token\": token, \"token_type\": \"bearer\"}",
+        "model": "class AgentLog(Base):\n    __tablename__ = \"agent_logs\"\n\n    id: Mapped[int] = mapped_column(primary_key=True)\n    agent_name: Mapped[str] = mapped_column(String(80), index=True)\n    event_type: Mapped[str] = mapped_column(String(50))\n    duration_ms: Mapped[float] = mapped_column(Float)\n    status: Mapped[str] = mapped_column(String(20), index=True)\n    cost_estimate: Mapped[float | None] = mapped_column(Float, nullable=True)"
     }
     </script>
 
@@ -1670,36 +1764,11 @@
         <div class="about-content">
             <div class="about-text reveal">
                 <p>
-                    Hello, I'm Yashraj Nimbalkar!!!
-                    Before I got into software engineering, I spent years building actual businesses. I learned pretty quickly that
-                    <strong>a system only matters if it actually holds up in production, under real users and real load.</strong>
-                </p>
-                <p>
-                    At 17, I started <strong>ClickForAyurveda</strong>, an e-commerce website achieving 25-45% in profit margins.
-                    I sourced products, built the brand, and handled all the digital marketing - Facebook ads, Instagram
-                    content, health blogs, the whole thing.
-                    But I spent most of my time analyzing unit economics: CAC vs LTV, retention rates, demand patterns.
-                    Eventually, competition ramped up, ad costs exploded, and the math stopped making sense. I made the
-                    call to shut it down. Not easy, but it was the right move.
-                </p>
-                <p>
-                    I founded <strong>Dhani Agro Food Industries</strong>, ran a tofu production plant for 3 years.
-                    Managed the full production cycle and supplied 12 hotels every day.
-                    I figured out how to cut production costs from ₹160 to ₹100 per unit through observation, innovation
-                    and experimentation.
-                    I also got into product innovation & made kalakand (a tofu-based sweet) that originally cost
-                    <strong>₹220/kg to make and sold for ₹350/kg.</strong>
-                    I reformulated it with gulkand and essences, which brought production cost to <strong>₹240/kg but
-                        let us sell it at ₹400/kg. That pushed margins from 59% to 67% - an 8 percentage point jump.</strong>
-                    The daily work involved inventory planning, demand forecasting, supplier negotiations, and making
-                    sure quality stayed consistent.
-                </p>
-                <p>
-                    That instinct for taking a system apart and rebuilding it properly is what pulled me into backend
-                    engineering. Today I build production APIs with <strong>FastAPI</strong>, manage
-                    <strong>MySQL and SQLite</strong> schemas using <strong>SQLAlchemy and Alembic</strong>, enforce
-                    <strong>JWT, OAuth 2.0, and RBAC</strong>, and debug real-time
-                    <strong>Socket.IO, WebSocket, and Redis</strong> systems that have to hold up under real users.
+                    Hello, I'm Yashraj Nimbalkar. I engineer backend systems and agentic AI applications. Today I build
+                    APIs with <strong>FastAPI</strong>, manage <strong>MySQL and SQLite</strong> schemas using
+                    <strong>SQLAlchemy and Alembic</strong>, enforce <strong>JWT, OAuth 2.0, and RBAC</strong>, and
+                    debug real-time <strong>Socket.IO, WebSocket, and Redis</strong> systems built for real production
+                    traffic.
                 </p>
                 <p>
                     I completed my <strong>B.Com in Banking and Finance with an 8.83 CGPA from SPPU</strong>, and I'm
@@ -1707,6 +1776,13 @@
                     On the AI side, I build agentic systems using <strong>LangGraph, ChromaDB RAG, tool calling, MCP,
                     and speech pipelines</strong>, while studying <strong>PyTorch, NLP, and LLM internals</strong> to
                     understand what happens under the hood.
+                </p>
+                <p>
+                    Before this, I ran two real businesses, an e-commerce brand called <strong>ClickForAyurveda</strong>
+                    and a tofu manufacturing operation, <strong>Dhani Agro Food Industries</strong>. Both taught me that
+                    <strong>a system only matters if it actually holds up in production, under real users and real load.</strong>
+                    That instinct for taking a system apart and rebuilding it properly is what pulled me into backend
+                    engineering. <a href="#beyond" onclick="openBeyondView(event)" class="inline-beyond-link">Read the full story in Beyond Work →</a>
                 </p>
             </div>
             <div class="skills-grid reveal">
@@ -1818,8 +1894,6 @@
 
     <section id="achievements">
         <h2 class="section-title reveal">/achievements</h2>
-        
-        <h3 class="section-title reveal" style="margin-top: 3rem; margin-bottom: 2rem; font-size: 1.8rem;">academic</h3>
         <div class="achievements-grid">
             <div class="achievement-card reveal antigravity spotlight">
                 <div class="achievement-icon">🎓</div>
@@ -1833,51 +1907,6 @@
                 <div class="achievement-title">MBA Entrance</div>
                 <div class="achievement-subtitle">80th Percentile</div>
                 <div class="achievement-meta">May 2025</div>
-            </div>
-
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🥉</div>
-                <div class="achievement-title">Cyber Olympiad</div>
-                <div class="achievement-subtitle">Bronze Medal</div>
-                <div class="achievement-meta">VPNBVM • 2014</div>
-            </div>
-
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🔬</div>
-                <div class="achievement-title">Science & Cyber Olympiads</div>
-                <div class="achievement-subtitle">Consistent 4th–5th Rank</div>
-                <div class="achievement-meta">School Level</div>
-            </div>
-        </div>
-
-        <h3 class="section-title reveal" style="margin-top: 5rem; margin-bottom: 2rem; font-size: 1.8rem;">cultural</h3>
-        <div class="achievements-grid">
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🎭</div>
-                <div class="achievement-title">One Act Play & Skit</div>
-                <div class="achievement-subtitle">1st Prize (Inter-College)</div>
-                <div class="achievement-meta">Anekant Education Society, Baramati • Mar 2025</div>
-            </div>
-
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🎵</div>
-                <div class="achievement-title">Music Director</div>
-                <div class="achievement-subtitle">5th Place at Purushottam</div>
-                <div class="achievement-meta">Oct 2024</div>
-            </div>
-
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🎸</div>
-                <div class="achievement-title">Guitar Instrumental</div>
-                <div class="achievement-subtitle">3rd Prize</div>
-                <div class="achievement-meta">Swarang 2023, T.C. College, Baramati • Sep 2023</div>
-            </div>
-
-            <div class="achievement-card reveal antigravity spotlight">
-                <div class="achievement-icon">🏆</div>
-                <div class="achievement-title">One Act Play</div>
-                <div class="achievement-subtitle">Karandak Competition</div>
-                <div class="achievement-meta">Shardanagar College • 2022</div>
             </div>
         </div>
     </section>
@@ -2177,10 +2206,104 @@
             </div>
         </div>
     </section>
+    </div>
+
+    <section id="beyondView" hidden>
+        <button type="button" class="beyond-back-btn" onclick="showMainView()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <span>Back to main portfolio</span>
+        </button>
+
+        <h2 class="section-title reveal">/beyond work</h2>
+        <p class="beyond-intro reveal">
+            Outside of backend engineering and AI systems — businesses I ran, stages I've performed on, early milestones, and things I enjoy.
+        </p>
+
+        <h3 class="beyond-sub-title reveal">before engineering</h3>
+        <div class="about-text beyond-text reveal">
+            <p>
+                At 17, I started <strong>ClickForAyurveda</strong>, an e-commerce website achieving 25-45% in profit margins.
+                I sourced products, built the brand, and handled all the digital marketing — Facebook ads, Instagram
+                content, health blogs, the whole thing.
+                But I spent most of my time analyzing unit economics: CAC vs LTV, retention rates, demand patterns.
+                Eventually, competition ramped up, ad costs exploded, and the math stopped making sense. I made the
+                call to shut it down. Not easy, but it was the right move.
+            </p>
+            <p>
+                I founded <strong>Dhani Agro Food Industries</strong> and ran a tofu production plant for 3 years.
+                Managed the full production cycle and supplied 12 hotels every day.
+                I figured out how to cut production costs from ₹160 to ₹100 per unit through observation, innovation,
+                and experimentation.
+                I also got into product innovation &amp; made kalakand (a tofu-based sweet) that originally cost
+                <strong>₹220/kg to make and sold for ₹350/kg.</strong>
+                I reformulated it with gulkand and essences, which brought production cost to <strong>₹240/kg but
+                    let us sell it at ₹400/kg. That pushed margins from 59% to 67% — an 8 percentage point jump.</strong>
+                The daily work involved inventory planning, demand forecasting, supplier negotiations, and making
+                sure quality stayed consistent.
+            </p>
+        </div>
+
+        <h3 class="beyond-sub-title reveal">music &amp; performance</h3>
+        <div class="achievements-grid">
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🎭</div>
+                <div class="achievement-title">One Act Play &amp; Skit</div>
+                <div class="achievement-subtitle">1st Prize (Inter-College)</div>
+                <div class="achievement-meta">Anekant Education Society, Baramati • Mar 2025</div>
+            </div>
+
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🎵</div>
+                <div class="achievement-title">Music Director</div>
+                <div class="achievement-subtitle">5th Place at Purushottam</div>
+                <div class="achievement-meta">Oct 2024</div>
+            </div>
+
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🎸</div>
+                <div class="achievement-title">Guitar Instrumental</div>
+                <div class="achievement-subtitle">3rd Prize</div>
+                <div class="achievement-meta">Swarang 2023, T.C. College, Baramati • Sep 2023</div>
+            </div>
+
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🏆</div>
+                <div class="achievement-title">One Act Play</div>
+                <div class="achievement-subtitle">Karandak Competition</div>
+                <div class="achievement-meta">Shardanagar College • 2022</div>
+            </div>
+        </div>
+
+        <h3 class="beyond-sub-title reveal">early academics</h3>
+        <div class="achievements-grid">
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🥉</div>
+                <div class="achievement-title">Cyber Olympiad</div>
+                <div class="achievement-subtitle">Bronze Medal</div>
+                <div class="achievement-meta">VPNBVM • 2014</div>
+            </div>
+
+            <div class="achievement-card reveal antigravity spotlight">
+                <div class="achievement-icon">🔬</div>
+                <div class="achievement-title">Science &amp; Cyber Olympiads</div>
+                <div class="achievement-subtitle">Consistent 4th–5th Rank</div>
+                <div class="achievement-meta">School Level</div>
+            </div>
+        </div>
+
+        <h3 class="beyond-sub-title reveal">off the clock</h3>
+        <div class="hobby-card reveal antigravity spotlight">
+            Poetry, playing piano, reading autobiographies.
+        </div>
+    </section>
 
     <footer>
-        <p>Built with HTML, CSS & JavaScript • Designed & Developed by Yashraj Nimbalkar</p>
-        <p style="margin-top: 0.5rem; font-size: 0.85rem;">© 2026 All rights reserved.</p>
+        <p>Built with HTML, CSS &amp; JavaScript • Designed &amp; Developed by Yashraj Nimbalkar</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+            © 2026 All rights reserved. • <a href="#beyond" onclick="openBeyondView(event)" class="footer-beyond-link">Beyond Work →</a>
+        </p>
     </footer>
 
     <button class="back-to-top" id="backToTop" title="Back to top" aria-label="Back to top">
@@ -2470,9 +2593,10 @@
                 { label: 'Home', sub: 'Go to top', type: 'section', target: 'home' },
                 { label: 'About', sub: 'Background & skills', type: 'section', target: 'about' },
                 { label: 'Experience', sub: 'Work history', type: 'section', target: 'experience' },
-                { label: 'Achievements', sub: 'Academic & cultural', type: 'section', target: 'achievements' },
+                { label: 'Achievements', sub: 'Entrance rankings', type: 'section', target: 'achievements' },
                 { label: 'Projects', sub: 'Things I built', type: 'section', target: 'projects' },
                 { label: 'Research Papers & Case Studies', sub: 'Essays & analysis', type: 'section', target: 'research' },
+                { label: 'Beyond Work', sub: 'Businesses, theatre, music & hobbies', type: 'beyond', target: 'beyond' },
                 { label: 'Contact', sub: 'Get in touch', type: 'section', target: 'contact' },
                 { label: 'Email me', sub: 'yashraj241103@gmail.com', type: 'link', target: 'mailto:yashraj241103@gmail.com' },
                 { label: 'GitHub', sub: 'github.com/Yashraj-Arch', type: 'link', target: 'https://github.com/Yashraj-Arch' },
@@ -2482,6 +2606,7 @@
 
             const icons = {
                 section: '<path d="M4 6h16M4 12h16M4 18h7"></path>',
+                beyond: '<path d="M5 12h14M12 5l7 7-7 7"></path>',
                 link: '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line>',
                 action: '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line>'
             };
@@ -2527,6 +2652,8 @@
                 closePalette();
                 if (cmd.type === 'section') {
                     scrollToSection(cmd.target);
+                } else if (cmd.type === 'beyond') {
+                    openBeyondView();
                 } else if (cmd.type === 'link') {
                     window.open(cmd.target, '_blank', 'noopener,noreferrer');
                 } else if (cmd.type === 'action' && cmd.target === 'theme') {
@@ -2593,8 +2720,8 @@
         let currentCodeFile = 'main';
 
         function highlightPython(code) {
-            const KEYWORDS = new Set(['async','def','return','if','not','raise','class','import','from','else','elif','for','while','in','is','and','or','None','True','False','pass','with','as']);
-            const TYPES = new Set(['Base','Column','Integer','String','Float','ForeignKey','relationship','HTTPException','OAuth2PasswordRequestForm','Depends']);
+            const KEYWORDS = new Set(['async','await','def','return','if','not','raise','class','import','from','else','elif','for','while','in','is','and','or','None','True','False','pass','with','as','try','except']);
+            const TYPES = new Set(['Base','Column','Integer','String','Float','ForeignKey','relationship','HTTPException','OAuth2PasswordRequestForm','Depends','AsyncSession','LoginRequest','Mapped','mapped_column','int','str','float']);
 
             const escapeHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -2810,7 +2937,77 @@
         window.addEventListener('scroll', reveal);
         reveal();
 
+        function openBeyondView(event, updateHash = true) {
+            if (event) event.preventDefault();
+            const mainView = document.getElementById('mainView');
+            const beyondView = document.getElementById('beyondView');
+            if (!mainView || !beyondView) return;
+
+            mainView.hidden = true;
+            beyondView.hidden = false;
+
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            document.getElementById('navLinks').classList.remove('active');
+            document.getElementById('mobile-menu').classList.remove('active');
+
+            if (updateHash && window.location.hash !== '#beyond') {
+                history.pushState(null, '', '#beyond');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'auto' });
+            requestAnimationFrame(reveal);
+        }
+
+        function showMainView(targetId, updateHash = true) {
+            const mainView = document.getElementById('mainView');
+            const beyondView = document.getElementById('beyondView');
+            if (mainView && beyondView) {
+                beyondView.hidden = true;
+                mainView.hidden = false;
+            }
+
+            if (updateHash && window.location.hash === '#beyond') {
+                const cleanUrl = window.location.pathname + window.location.search;
+                history.pushState(null, '', cleanUrl);
+            }
+
+            if (targetId) {
+                const element = document.getElementById(targetId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            } else {
+                window.scrollTo({ top: 0, behavior: 'auto' });
+            }
+
+            requestAnimationFrame(reveal);
+        }
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#beyond') {
+                openBeyondView(null, false);
+            } else {
+                const beyondView = document.getElementById('beyondView');
+                if (beyondView && !beyondView.hidden) {
+                    const target = window.location.hash ? window.location.hash.slice(1) : null;
+                    showMainView(target, false);
+                }
+            }
+        });
+
+        if (window.location.hash === '#beyond') {
+            openBeyondView(null, false);
+        }
+
         function scrollToSection(id) {
+            const beyondView = document.getElementById('beyondView');
+            if (beyondView && !beyondView.hidden) {
+                showMainView(id, true);
+                document.getElementById('navLinks').classList.remove('active');
+                document.getElementById('mobile-menu').classList.remove('active');
+                return;
+            }
+
             const element = document.getElementById(id);
             if (element) {
                 element.scrollIntoView({ behavior: 'smooth' });
