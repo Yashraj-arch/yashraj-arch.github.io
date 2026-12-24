@@ -1568,7 +1568,9 @@
         }
 
         .poem-card {
-            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+            background: #11161f;
             padding: 1.75rem 2rem;
             border-radius: 16px;
             border: 1px solid var(--border-color);
@@ -1586,38 +1588,118 @@
             border-color: var(--accent);
         }
 
+        .poem-card-bg,
+        .poem-modal-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+
+        .poem-card-bg::after,
+        .poem-modal-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(0,0,0,0.55) 0%,
+                rgba(0,0,0,0.75) 40%,
+                rgba(0,0,0,0.85) 100%
+            );
+            z-index: 1;
+        }
+
+        .poem-card-inner {
+            position: relative;
+            z-index: 2;
+        }
+
         .poem-card-title {
             font-size: 1.25rem;
             font-weight: 700;
-            color: var(--text-main);
+            color: #f5f5f0;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
             margin-bottom: 0.45rem;
         }
 
         .poem-card-excerpt {
-            color: var(--text-muted);
+            color: rgba(245, 245, 240, 0.85);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
             font-size: 0.94rem;
             line-height: 1.65;
         }
 
         .poem-card-cta {
-            color: var(--accent);
+            position: relative;
+            z-index: 2;
+            color: #7eb0ff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
             font-size: 0.86rem;
             font-weight: 600;
         }
 
+        .poem-modal {
+            background: #0d1117;
+        }
+
+        .poem-modal .skill-modal-header,
+        .poem-modal .skill-modal-body {
+            position: relative;
+            z-index: 2;
+        }
+
+        .poem-modal .skill-modal-header {
+            border-bottom-color: rgba(255, 255, 255, 0.16);
+        }
+
+        .poem-modal .skill-modal-eyebrow {
+            color: #7eb0ff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .poem-modal .skill-modal-header h3 {
+            color: #f5f5f0;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .poem-modal .skill-modal-close {
+            color: #f5f5f0;
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .poem-modal-text {
+            position: relative;
+            z-index: 2;
+            color: #f5f5f0;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
         .poem-body {
             white-space: pre-line;
-            color: var(--text-main);
             font-size: 1rem;
             line-height: 1.9;
         }
 
         .poem-sign {
             margin-top: 1.5rem;
-            color: var(--text-muted);
+            color: rgba(245, 245, 240, 0.8);
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
             font-size: 0.92rem;
             font-style: italic;
             text-align: right;
+        }
+
+        .beyond-storefront-img {
+            display: block;
+            max-width: 820px;
+            width: 100%;
+            margin: 0 0 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
         }
 
         @media (max-width: 768px) {
@@ -2287,6 +2369,7 @@
 
         <h3 class="beyond-sub-title reveal">before engineering</h3>
         <div class="about-text beyond-text reveal">
+            <img src="assets/dhani-storefront.jpg" alt="Dhani Agro Food Industries storefront, Baramati" class="beyond-storefront-img" loading="lazy">
             <p>
                 At 17, I started <strong>ClickForAyurveda</strong>, an e-commerce website achieving 25-45% in profit margins.
                 I sourced products, built the brand, and handled all the digital marketing — Facebook ads, Instagram
@@ -2359,32 +2442,36 @@
 
         <h3 class="beyond-sub-title reveal">poems</h3>
         <div class="poems-grid">
-            <div class="poem-card reveal antigravity spotlight" data-poem="identity-crisis" role="button" tabindex="0">
-                <div>
+            <div class="poem-card reveal antigravity" data-poem="identity-crisis" role="button" tabindex="0">
+                <div class="poem-card-bg" style="background-image: url('assets/poem-identity-crisis.jpg');"></div>
+                <div class="poem-card-inner">
                     <div class="poem-card-title">Identity Crisis</div>
                     <p class="poem-card-excerpt">The sky is still fighting, / If you hear closely, you'll hear it...</p>
                 </div>
                 <span class="poem-card-cta">Read poem →</span>
             </div>
 
-            <div class="poem-card reveal antigravity spotlight" data-poem="sovereignty" role="button" tabindex="0">
-                <div>
+            <div class="poem-card reveal antigravity" data-poem="sovereignty" role="button" tabindex="0">
+                <div class="poem-card-bg" style="background-image: url('assets/poem-sovereignty.jpg');"></div>
+                <div class="poem-card-inner">
                     <div class="poem-card-title">Sovereignty</div>
                     <p class="poem-card-excerpt">When you choose to walk away from the expectations handed at birth...</p>
                 </div>
                 <span class="poem-card-cta">Read poem →</span>
             </div>
 
-            <div class="poem-card reveal antigravity spotlight" data-poem="on-love" role="button" tabindex="0">
-                <div>
+            <div class="poem-card reveal antigravity" data-poem="on-love" role="button" tabindex="0">
+                <div class="poem-card-bg" style="background-image: url('assets/poem-on-love.jpg');"></div>
+                <div class="poem-card-inner">
                     <div class="poem-card-title">On Love</div>
                     <p class="poem-card-excerpt">They say anyone can love a rose, but it takes someone special to love a leaf...</p>
                 </div>
                 <span class="poem-card-cta">Read poem →</span>
             </div>
 
-            <div class="poem-card reveal antigravity spotlight" data-poem="we-got-a-story" role="button" tabindex="0">
-                <div>
+            <div class="poem-card reveal antigravity" data-poem="we-got-a-story" role="button" tabindex="0">
+                <div class="poem-card-bg" style="background-image: url('assets/poem-we-got-a-story.jpg');"></div>
+                <div class="poem-card-inner">
                     <div class="poem-card-title">We got a Story</div>
                     <p class="poem-card-excerpt">When the curtains closed, we were standing tall / We fell a lot but we gave it all...</p>
                 </div>
@@ -2402,7 +2489,8 @@
     </section>
 
     <div class="skill-overlay" id="poemOverlay"></div>
-    <div class="skill-modal" id="poemModal">
+    <div class="skill-modal poem-modal" id="poemModal">
+        <div class="poem-modal-bg" id="poemModalBg"></div>
         <div class="skill-modal-header">
             <div>
                 <span class="skill-modal-eyebrow">Poem</span>
@@ -2416,7 +2504,7 @@
             </button>
         </div>
         <div class="skill-modal-body">
-            <div class="poem-body" id="poemModalBody"></div>
+            <div class="poem-body poem-modal-text" id="poemModalBody"></div>
             <div class="poem-sign">— Yashraj</div>
         </div>
     </div>
@@ -3064,6 +3152,7 @@
             const POEMS = {
                 'identity-crisis': {
                     title: 'Identity Crisis',
+                    bg: 'assets/poem-identity-crisis.jpg',
                     body: `The sky is still fighting,
 If you hear closely, you'll hear it.
 The sky is still blue but not the same,
@@ -3087,6 +3176,7 @@ The masks were always within you.`
                 },
                 'sovereignty': {
                     title: 'Sovereignty',
+                    bg: 'assets/poem-sovereignty.jpg',
                     body: `When you choose to walk away from the expectations handed at birth, or simply if you reject the sunk cost fallacy, does this mean you never cared about anything or do you truly call yourself a free-spirit? Is the ultimate power found in the things we accumulate, or in the sovereignty of being able to leave them behind without a second glance?
 
 Perhaps, I think the answer is that you cared enough to experience it, but you are strong enough to know when it no longer serves your peace, it doesn't need to be with you or within you.
@@ -3095,6 +3185,7 @@ If we are not bound to our past, we are free to redefine ourselves as many times
                 },
                 'on-love': {
                     title: 'On Love',
+                    bg: 'assets/poem-on-love.jpg',
                     body: `They say anyone can love a rose, but it takes
 someone special to love a leaf
 as if love could be measured by the external
@@ -3113,6 +3204,7 @@ profound.`
                 },
                 'we-got-a-story': {
                     title: 'We got a Story',
+                    bg: 'assets/poem-we-got-a-story.jpg',
                     body: `When the curtains closed, we were standing tall
 We fell a lot but we gave it all
 Through the noise and through the doubt
@@ -3144,6 +3236,7 @@ Thank you all, it won't be the same`
 
             const overlay = document.getElementById('poemOverlay');
             const modal = document.getElementById('poemModal');
+            const bgEl = document.getElementById('poemModalBg');
             const closeBtn = document.getElementById('poemModalClose');
             const titleEl = document.getElementById('poemModalTitle');
             const bodyEl = document.getElementById('poemModalBody');
@@ -3153,6 +3246,9 @@ Thank you all, it won't be the same`
                 if (!poem) return;
                 titleEl.textContent = poem.title;
                 bodyEl.textContent = poem.body;
+                if (bgEl) {
+                    bgEl.style.backgroundImage = `url('${poem.bg}')`;
+                }
                 overlay.classList.add('visible');
                 modal.classList.add('visible');
             }
